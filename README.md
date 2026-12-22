@@ -1,57 +1,57 @@
 # Finanzas
 
-App móvil de uso personal para llevar el control de mis pagos: tarjetas de crédito, compras a meses, créditos, deudas y cuánto me sobra cada quincena.
+A personal mobile app to keep track of my payments: credit cards, installment purchases, loans, debts, and how much money is left over each pay period.
 
-Hecha con Expo (React Native + TypeScript) para Android. Todo vive en el teléfono; no hay servidor ni cuentas.
+Built with Expo (React Native + TypeScript) for Android. Everything lives on the phone; there is no server and no accounts. The UI is in Spanish.
 
-## Qué hace
+## Features
 
-- **Tarjetas**: cada tarjeta tiene su día de corte y día de pago. Las compras se asignan solas al corte que les toca y la app calcula en qué mes se paga cada mensualidad.
-  - Compras de contado o a MSI, nuevas (por fecha) o que ya venía pagando (por meses restantes).
-  - **Cargos fijos** sin fin (Totalplay, gym, streaming) con día de cobro.
-  - Cargos que **varían** (casetas/TAG): se aparta un monto fijo cada quincena.
-  - Tarjetas de otra persona (ej. de mi mamá): lo que debo en ellas se suma a lo que le debo.
-- **Créditos** (carro, préstamos): mensualidad fija con día de pago, avance, meses restantes y fecha de término. Se pueden registrar pagos de otra cantidad; lo extra reduce el saldo y acorta el plazo.
-- **Deudas con personas**: monto, abonos y abono fijo opcional por quincena.
-- **Quincenas**: el resumen muestra la quincena actual y la siguiente con el ingreso, todo lo que hay que apartar y cuánto sobra.
-  - Cobro el 15 y el último día del mes. Lo que vence del 15 a fin de mes sale de la quincena del 15; lo que vence del 1 al 14 sale de la quincena de fin del mes anterior.
-  - Tarjetas y créditos pueden apartarse **mitad y mitad** entre las dos quincenas antes del pago.
-- **Por mes**: proyección de 12 meses con lo que se paga de tarjetas y créditos y el libre estimado.
-- **Lista**: todo lo que debo en un solo lugar, ordenable por fecha de término, saldo o pago mensual.
-- **Marcar pagado / deshacer** por tarjeta y crédito.
-- **Respaldo**: exportar e importar todos los datos como texto JSON (Ajustes).
+- **Credit cards**: each card has its statement closing day and payment due day. Purchases are assigned to the right statement automatically, and the app works out which month each installment is due.
+  - One-time or interest-free installment purchases (MSI), entered as new (by date) or already in progress (by installments left).
+  - **Recurring charges** with no end date (internet, gym, streaming) on a fixed charge day.
+  - **Variable charges** (highway tolls): a fixed amount is set aside every pay period.
+  - Cards owned by someone else (e.g. a family member): what I owe on them counts toward what I owe that person.
+- **Loans** (car, personal loans): fixed monthly payment and due day, with progress, months left, and payoff date. Payments of a different amount can be recorded; anything extra lowers the balance and shortens the term.
+- **Personal debts**: amount, payments made, and an optional fixed payment per pay period.
+- **Pay periods**: I get paid twice a month (on the 15th and on the last day of the month). The summary shows the current and next pay period with income, everything to set aside, and what is left over.
+  - Anything due from the 15th to the end of the month comes out of the 15th paycheck; anything due from the 1st to the 14th comes out of the previous month's end-of-month paycheck.
+  - Cards and loans can be set to split their payment in half across the two pay periods before the due date.
+- **Monthly view**: 12-month projection of card and loan payments, plus estimated money left each month.
+- **List**: everything I owe in one place, sortable by payoff date, balance, or monthly payment.
+- **Mark as paid / undo** per card and per loan.
+- **Backup**: export and import all data as JSON text (Settings).
 
-## Estructura
+## Project structure
 
 ```
-App.tsx              navegación por pestañas
-src/types.ts         modelo de datos
-src/logic.ts         cálculos: cortes, mensualidades, quincenas, proyección
-src/store.tsx        estado global + persistencia en AsyncStorage
-src/forms.tsx        formularios (tarjeta, compra, crédito, gasto, deuda, abono)
-src/ui.tsx           componentes y tema
-src/screens/         Resumen, Lista, Tarjetas, Por mes, Deudas, Ajustes
+App.tsx              tab navigation
+src/types.ts         data model
+src/logic.ts         calculations: statements, installments, pay periods, projection
+src/store.tsx        global state + AsyncStorage persistence
+src/forms.tsx        forms (card, purchase, loan, fixed expense, debt, payment)
+src/ui.tsx           shared components and theme
+src/screens/         Summary, List, Cards, Monthly, Debts, Settings
 ```
 
-## Desarrollo
+## Development
 
 ```bash
 npm install
-npx expo start        # abrir con Expo Go en el teléfono
+npx expo start        # open with Expo Go on the phone
 npx tsc --noEmit      # typecheck
 npx expo lint         # lint
 ```
 
-## Generar el APK
+## Building the APK
 
-Se compila en la nube con EAS (perfil `preview` en `eas.json`, genera un `.apk` instalable):
+Builds run in the cloud with EAS. The `preview` profile in `eas.json` produces an installable `.apk`:
 
 ```bash
 npx eas-cli@latest build -p android --profile preview
 ```
 
-Al terminar da un link para descargar el APK. Para actualizar, se instala encima de la versión anterior; **no desinstalar**, porque eso borra los datos.
+When the build finishes, EAS gives a download link for the APK. To update the app, install the new APK over the old one. **Do not uninstall first**, because that deletes the data.
 
-## Datos
+## Data
 
-Los datos se guardan solo en el teléfono (AsyncStorage). Este repo no contiene información financiera. Para no perder nada, exportar el respaldo desde Ajustes de vez en cuando.
+Data is stored only on the phone (AsyncStorage). This repo contains no financial information. Export a backup from Settings now and then so nothing gets lost.
