@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "finanzas",
+    "name": "Finanzas",
     "slug": "finanzas",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "dark",
     "ios": {
       "supportsTablet": true
     },
@@ -16,10 +16,17 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.sanrokero.finanzas"
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "a52b2717-2737-4f10-a2fb-f35202a2d665"
+      }
+    },
+    "owner": "alejandrxhdz"
   }
 }
